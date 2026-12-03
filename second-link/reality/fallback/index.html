@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVA REALITY | 離線圖文導覽</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#100c19;color:#f5efff;font:1rem/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+header,main{max-width:1120px;margin:auto;padding:clamp(1rem,3vw,2.5rem)}
+header{display:grid;gap:.5rem;border-bottom:1px solid #4d365e}h1,h2,p,figure{margin:0}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1}h2{font-size:clamp(1.45rem,4vw,2.05rem);line-height:1.2}
+small,figcaption{color:#c7b4dd}a,button{font:inherit;color:#f5efff;background:#241a34;border:1px solid #65477e;border-radius:.48rem;text-decoration:none;padding:.45rem .65rem;display:inline-block}a[href],button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #ebcffd;outline-offset:2px}nav,.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.45rem}a[aria-current=step]{background:#654187}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.5rem;padding:1.5rem;background:#181122;border:1px solid #4d365e;border-radius:1rem;margin-bottom:1rem}
+article[hidden],.actions[hidden]{display:none}.copy{display:grid;align-content:start;gap:.8rem}.summary{color:#d6c8e4}details p{margin:.6rem 0}summary{cursor:pointer;color:#e2c5ff}
+audio{width:min(100%,26rem)}img{width:100%;height:auto;display:block;border-radius:.6rem}figcaption{margin-top:.5rem}
+.image-pending{padding:2rem;min-height:200px;display:grid;align-content:center;border:1px solid #634782;border-radius:.6rem;background:radial-gradient(ellipse at bottom right,#432157,#1e142c 65%)}
+.image-pending p{font-size:clamp(1.3rem,3vw,2.1rem)}@media(max-width:780px){article{grid-template-columns:1fr;padding:1rem}}
+</style></head><body><header><h1>AIVA REALITY</h1><p>V1.0.0-RC2 · 離線圖文導覽 · 七大展區</p><nav aria-label="返回"><a href="../index.html">返回模式選擇</a><a href="../../">返回 SECOND LINK</a></nav><p>學術專案模擬 · 無實際商業交易</p><p>課程學術研究與非商業用途。口述使用 Microsoft Yating 合成語音。</p><nav aria-label="展區"><a href="#opening" data-stop="0">品牌主舞台</a><a href="#life" data-stop="1">生活管理區</a><a href="#warmth" data-stop="2">溫暖陪伴區</a><a href="#focus" data-stop="3">專注陪伴區</a><a href="#leisure" data-stop="4">休閒互動區</a><a href="#co_creation" data-stop="5">社群共創區</a><a href="#trust" data-stop="6">品牌信任區</a></nav></header>
+<main><div class="actions" id="actions" hidden><button id="home">返回入口</button><button id="previous">上一站</button><button id="next">下一站</button></div>
+<article id="opening" data-station="0" aria-labelledby="station-0"><div class="copy"><small>第 1 站，共 8 站</small><h2 id="station-0" tabindex="-1">品牌主舞台</h2><p class="summary">AIVA 三章品牌故事，10 公尺環形舞台與正式全身 CC 透明角色影像、動態圓柱光幕（全息視覺模擬）。上方環形迴廊為景觀，本版不開放登樓。</p><audio preload="none" controls aria-label="品牌主舞台口述導覽" src="../audio/opening.wav"></audio><details><summary>完整講稿</summary><p>嗨，歡迎來到 AIVA REALITY！我是 CC，今天陪你逛逛七個展區。</p><p>從工作、學習到日常休閒，一起看看人工智慧能怎麼陪伴我們。</p><p>準備好了嗎？我們從生活管理區出發。</p></details></div><figure><img alt="品牌主舞台的 WebGPU 實機畫面" src="images/08_MAIN_HALL_REGRESSION.png" width="1024" height="576"><figcaption>V0.6.0A 實機畫面</figcaption></figure></article>
+<article id="life" data-station="1" aria-labelledby="station-1"><div class="copy"><small>第 2 站，共 8 站</small><h2 id="station-1" tabindex="-1">生活管理區</h2><p class="summary">智慧行程看板、產品展示桌、平板與行事曆示意。</p><audio preload="none" controls aria-label="生活管理區口述導覽" src="../audio/life.wav"></audio><details><summary>完整講稿</summary><p>先看看生活管理區桌上的平板，還有後面的行程看板。</p><p>如果行程、提醒和每天的小習慣能整理在一起，安排一天就能更清楚。</p><p>接下來，我們到溫暖陪伴區。</p></details></div><figure><img alt="生活管理區的 WebGPU 實機畫面" src="images/ZONE_04.png" width="1024" height="576"><figcaption>V0.7.0A 實機畫面</figcaption></figure></article>
+<article id="warmth" data-station="2" aria-labelledby="station-2"><div class="copy"><small>第 3 站，共 8 站</small><h2 id="station-2" tabindex="-1">溫暖陪伴區</h2><p class="summary">雙沙發、暖光吊燈、花瓶茶几與陪伴對話示意。</p><audio preload="none" controls aria-label="溫暖陪伴區口述導覽" src="../audio/warmth.wav"></audio><details><summary>完整講稿</summary><p>來到這裡，先看看暖色吊燈和兩張沙發。</p><p>這組畫面想像的是放鬆的陪伴情境。科技若能理解你當下的需要，就能用更合適的方式回應。</p><p>牆上的對話是概念示意。</p></details></div><figure><img alt="溫暖陪伴區的 WebGPU 實機畫面" src="images/ZONE_03.png" width="1024" height="576"><figcaption>V0.7.0A 實機畫面</figcaption></figure></article>
+<article id="focus" data-station="3" aria-labelledby="station-3"><div class="copy"><small>第 4 站，共 8 站</small><h2 id="station-3" tabindex="-1">專注陪伴區</h2><p class="summary">雙螢幕工作站、書櫃、專注計時與效率示意。產品介面為靜態模擬。</p><audio preload="none" controls aria-label="專注陪伴區口述導覽" src="../audio/focus.wav"></audio><details><summary>完整講稿</summary><p>這裡是專注陪伴區。雙螢幕和旁邊的書櫃，呈現工作與學習的情境。</p><p>你可以從計時和效率畫面，想像怎麼安排任務，留一段不受打擾的時間。</p><p>穿過北側的走道，就是休閒互動區。</p></details></div><figure><img alt="專注陪伴區的 WebGPU 實機畫面" src="images/ZONE_02.png" width="1024" height="576"><figcaption>V0.7.0A 實機畫面</figcaption></figure></article>
+<article id="leisure" data-station="4" aria-labelledby="station-4"><div class="copy"><small>第 5 站，共 8 站</small><h2 id="station-4" tabindex="-1">休閒互動區</h2><p class="summary">雙螢幕電競桌、遊戲椅、耳機、控制器與休憩沙發。</p><audio preload="none" controls aria-label="休閒互動區口述導覽" src="../audio/leisure.wav"></audio><details><summary>完整講稿</summary><p>來到休閒互動區，眼前有電競桌、耳機和遊戲控制器。</p><p>從玩遊戲到看影片，這一區在想像，放鬆時可以怎麼跟數位夥伴互動。</p><p>旁邊也留了一處坐下休息的地方。</p></details></div><figure><img alt="休閒互動區的 WebGPU 實機畫面" src="images/ZONE_05.png" width="1024" height="576"><figcaption>V0.7.0C 休閒區鏡位實機畫面</figcaption></figure></article>
+<article id="co_creation" data-station="5" aria-labelledby="station-5"><div class="copy"><small>第 6 站，共 8 站</small><h2 id="station-5" tabindex="-1">社群共創區</h2><p class="summary">品牌社群作品牆、產品展示桌與觸控導覽台。可前往正式活動頁參與測驗與分享。</p><audio preload="none" controls aria-label="社群共創區口述導覽" src="../audio/co_creation.wav"></audio><details><summary>完整講稿</summary><p>這裡的作品牆和展示桌，是我們對社群共創的想像。</p><p>FIRST CONTACT 從認識彼此開始。到了 SECOND LINK，就能延伸成參與、交流和分享。</p><p>自由探索時，可以從展區介紹前往活動頁。</p></details></div><figure><img alt="社群共創區的 WebGPU 實機畫面" src="images/ZONE_06.png" width="1024" height="576"><figcaption>V0.7.0A 實機畫面</figcaption></figure></article>
+<article id="trust" data-station="6" aria-labelledby="station-6"><div class="copy"><small>第 7 站，共 8 站</small><h2 id="station-6" tabindex="-1">品牌信任區</h2><p class="summary">中央發光盾牌、兩側玻璃展櫃、整齊排列的伺服器模型與品牌理念看板。展示為概念示意，並非已驗證的安全技術。此展館為學術模擬，不蒐集敏感個資或進行交易。</p><audio preload="none" controls aria-label="品牌信任區口述導覽" src="../audio/trust.wav"></audio><details><summary>完整講稿</summary><p>來到品牌信任區。發光的盾牌、鎖和伺服器，代表隱私、安全與透明。</p><p>這些展件呈現的是品牌理念。展館是學術模擬，沒有交易，也不蒐集敏感個資。</p><p>你看到的是概念展示，沒有安全技術驗證或認證的含意。</p></details></div><figure><img alt="品牌信任區的 WebGPU 實機畫面" src="images/07_HYBRID_ENTRANCE.png" width="1024" height="576"><figcaption>V0.6.0A 實機畫面</figcaption></figure></article>
+<article id="ending" data-station="7" aria-labelledby="station-7"><div class="copy"><small>第 8 站，共 8 站</small><h2 id="station-7" tabindex="-1">品牌主舞台 · 收尾</h2><p class="summary">AIVA 三章品牌故事，10 公尺環形舞台與正式全身 CC 透明角色影像、動態圓柱光幕（全息視覺模擬）。上方環形迴廊為景觀，本版不開放登樓。</p><audio preload="none" controls aria-label="品牌主舞台 · 收尾口述導覽" src="../audio/ending.wav"></audio><details><summary>完整講稿</summary><p>我們回到主舞台了。謝謝你陪我走完 AIVA REALITY。</p><p>如果還有想看的展區，歡迎留在這裡自由探索。</p><p>我是 CC，期待下次再見。</p></details></div><figure><img alt="品牌主舞台的 WebGPU 實機畫面" src="images/08_MAIN_HALL_REGRESSION.png" width="1024" height="576"><figcaption>V0.6.0A 實機畫面</figcaption></figure></article>
+</main><script>
+'use strict';
+const localArticles=Array.from(document.querySelectorAll('[data-station]'));
+const localLinks=Array.from(document.querySelectorAll('[data-stop]'));
+let localIndex=0;
+function renderStation(index,focus=false){
+  localIndex=Math.max(0,Math.min(localArticles.length-1,index));
+  localArticles.forEach((article,i)=>{
+    if(i!==localIndex) article.querySelector('audio')?.pause();
+    article.hidden=i!==localIndex;
+  });
+  localLinks.forEach((link,i)=>{
+    if(i===localIndex) link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+  });
+  document.getElementById('previous').disabled=localIndex===0;
+  document.getElementById('next').disabled=localIndex===localArticles.length-1;
+  if(focus)localArticles[localIndex].querySelector('h2').focus();
+}
+document.getElementById('actions').hidden=false;
+document.getElementById('home').onclick=()=>renderStation(0,true);
+document.getElementById('previous').onclick=()=>renderStation(localIndex-1,true);
+document.getElementById('next').onclick=()=>renderStation(localIndex+1,true);
+localLinks.forEach((link,index)=>link.addEventListener('click',event=>{
+  event.preventDefault();renderStation(index,true);
+}));
+renderStation(Math.max(0,localArticles.findIndex(article=>'#'+article.id===location.hash)));
+</script></body></html>
