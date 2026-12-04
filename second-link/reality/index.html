@@ -200,6 +200,13 @@ body[data-device-type="mobile"] #exhibitSurface #touch {
   grid-template-columns:repeat(3,44px);gap:4px;z-index:6;
 }
 body[data-device-type="mobile"] #touch button {padding:0;font-size:1.08rem;touch-action:none}
+body[data-device-type="mobile"] #touch,
+body[data-device-type="mobile"] #touch button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
 body[data-device-type="mobile"] #touch button[data-key="KeyW"] {grid-area:1 / 2}
 body[data-device-type="mobile"] #touch button[data-key="KeyA"] {grid-area:2 / 1}
 body[data-device-type="mobile"] #touch button[data-key="KeyS"] {grid-area:2 / 2}
@@ -789,7 +796,26 @@ let liveClock=0,ambientClock=0;
 let engine=null, raf=0, active=false, busy=false, epoch=0, keys=new Set(), dragging=false, prevX=0,prevY=0, lastRender=0, fpsStart=0, frames=0;
 const message=s=>$('diag').textContent=s;
 const quality=()=>mobileDevice?MOBILE_LITE.quality:$('quality').value;
-function clearKeys(){keys.clear();dragging=false;}
+const mobileDirectionPointers = new Map();
+
+function mobileDirectionPressed(key) {
+  for (const button of mobileDirectionPointers.values()) {
+    if (button.dataset.key === key) return true;
+  }
+  return false;
+}
+
+function releaseMobileDirection(pointerId) {
+  const button = mobileDirectionPointers.get(pointerId);
+  mobileDirectionPointers.delete(pointerId);
+  if (button?.hasPointerCapture(pointerId)) button.releasePointerCapture(pointerId);
+}
+
+function clearMobileDirections() {
+  for (const pointerId of mobileDirectionPointers.keys()) releaseMobileDirection(pointerId);
+}
+
+function clearKeys(){keys.clear();clearMobileDirections();dragging=false;}
 function go(x,z,yaw,pitch=0){camera.x=x;camera.z=z;camera.yaw=yaw;camera.pitch=pitch;clearKeys();}
 function reset(){go(0,19,0);updateNav();}
 function setControls(on){$('gate').hidden=on;$('hud').hidden=!on;$('touch').hidden=!on||!matchMedia('(pointer: coarse)').matches;$('nav').hidden=!on||matchMedia('(max-width:700px)').matches;$('zoneInfo').hidden=true;}
@@ -839,7 +865,7 @@ const idleVisitorPoses=new Float32Array(128);
 function render(time){let e=engine;if(!e)return;ensureTargets(e);let reflect=quality()!=='light';const hybrid=useLab07Hybrid();const stage=guidedTour.stage();const n=visitorCount(),drawCount=visitorRanges[n]/12,poses=mobileDevice?idleVisitorPoses:visitorPoses(ambientClock,n);e.device.queue.writeBuffer(e.mainU,0,uniforms(e,time,false,reflect,poses,stage));if(!mobileDevice)e.device.queue.writeBuffer(e.mirrorU,0,uniforms(e,time,true,false,poses,stage));let enc=e.device.createCommandEncoder();function begin(color,depth){return enc.beginRenderPass({colorAttachments:[{view:color,clearValue:{r:.035,g:.025,b:.055,a:1},loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:depth,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}})}
  if(reflect){let pass=begin(e.mirror.createView(),e.mirrorDepth.createView());pass.setPipeline(e.mirrorPipe);pass.setBindGroup(0,e.mirrorBind);drawLab07Opaque(pass,e,floorCount/12,drawCount,hybrid);pass.setPipeline(e.mirrorAlphaPipe);drawLab07Glass(pass,e,hybrid,true);pass.setVertexBuffer(0,e.holoBuf);pass.draw(holoData.length/12);pass.end();}
  let pass=begin(e.ctx.getCurrentTexture().createView(),e.depth.createView());pass.setPipeline(e.pipe);pass.setBindGroup(0,e.mainBind);drawLab07Opaque(pass,e,0,drawCount,hybrid);pass.setPipeline(e.glassPipe);pass.setBindGroup(0,e.mainBind);drawLab07Glass(pass,e,hybrid,false);pass.setVertexBuffer(0,e.holoBuf);pass.draw(holoData.length/12);pass.end();e.device.queue.submit([enc.finish()]);e.inFlight=true;e.device.queue.onSubmittedWorkDone().then(()=>{e.inFlight=false;}).catch(err=>{if(engine===e)stop('GPU 提交失敗：'+err.message);});}
-function move(dt){let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0),s=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);if(!f&&!s)return;let len=Math.hypot(f,s),speed=keys.has('ShiftLeft')?5.5:3.2;let dx=(Math.sin(camera.yaw)*f+Math.cos(camera.yaw)*s)/len*speed*dt,dz=(-Math.cos(camera.yaw)*f+Math.sin(camera.yaw)*s)/len*speed*dt;if(!blocked(camera.x+dx,camera.z))camera.x+=dx;if(!blocked(camera.x,camera.z+dz))camera.z+=dz;}
+function move(dt){let f=(keys.has('KeyW')||keys.has('ArrowUp')||mobileDirectionPressed('KeyW')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')||mobileDirectionPressed('KeyS')?1:0),s=(keys.has('KeyD')||keys.has('ArrowRight')||mobileDirectionPressed('KeyD')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')||mobileDirectionPressed('KeyA')?1:0);if(!f&&!s)return;let len=Math.hypot(f,s),speed=keys.has('ShiftLeft')?5.5:3.2;let dx=(Math.sin(camera.yaw)*f+Math.cos(camera.yaw)*s)/len*speed*dt,dz=(-Math.cos(camera.yaw)*f+Math.sin(camera.yaw)*s)/len*speed*dt;if(!blocked(camera.x+dx,camera.z))camera.x+=dx;if(!blocked(camera.x,camera.z+dz))camera.z+=dz;}
 function tick(now){if(!active)return;raf=requestAnimationFrame(tick);if(document.hidden||engine?.inFlight)return;let gap=mobileDevice?1000/MOBILE_LITE.fps:quality()==='high'?1000/60:1000/30;if(lastRender&&now-lastRender<gap-(mobileDevice ? 0 : 1.5))return;let dt=lastRender?Math.min((now-lastRender)/1000,.055):0;lastRender=now;try{if($('holoMode').value!=='still')liveClock+=dt;if(!mobileDevice&&$('ambientMode').value!=='still')ambientClock+=dt;if(guidedTour.manual)move(dt);const set=guidedTour.highlights?highlightCues:guidedCues;const station=guidedTour.state==='AT_STATION'
     ?guidedAudio.stationTime(set[guidedTour.index],guidedTour.elapsed,dt,now):null;
   guidedTour.update(dt,station);updateGuidedUI();updateNav();render(now/1000);frames++;if(now-fpsStart>1000){$('fps').textContent=`WebGPU · ${(frames*1000/(now-fpsStart)).toFixed(0)} FPS（提交幀率） · ${engine.width} × ${engine.height} · 反射 ${quality()==='light'?'關':'開'} · ${((visitorRanges[visitorCount()]/12+(useLab07Hybrid()?lab07VertexDelta:0)+glassData.length/12+holoData.length/12+(useLab07Hybrid()?lab07DoorVertices.length/12:0))/3)|0} 三角形 · 模擬訪客 ${visitorCount()} 人`;frames=0;fpsStart=now;}}catch(e){stop('渲染已停止：'+e.message);}}
@@ -865,7 +891,39 @@ canvas.addEventListener('pointermove',event=>{
   turn(x-prevX,y-prevY);prevX=x;prevY=y;
 });
 for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>dragging=false);document.addEventListener('mousemove',e=>{if(active&&document.pointerLockElement===canvas){if(guidedTour.automatic&&Math.hypot(e.movementX,e.movementY)<3)return;guidedTakeover();turn(e.movementX,e.movementY);}});canvas.addEventListener('dblclick',()=>{if(active&&!mobileDevice)try{let r=canvas.requestPointerLock?.();r?.catch(()=>{});}catch{}});
-for(let b of document.querySelectorAll('#touch button')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);guidedTakeover();if(guidedTour.manual)keys.add(b.dataset.key);});for(let ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
+if (mobileDevice) {
+  const directionPad = $('touch');
+  for (const type of ['contextmenu', 'selectstart', 'dragstart']) {
+    directionPad.addEventListener(type, event => event.preventDefault());
+  }
+  for (const button of directionPad.querySelectorAll('button')) {
+    button.addEventListener('pointerdown', event => {
+      const { pointerId } = event;
+      if (!active || directionPad.hidden || !guidedTour.manual || event.button !== 0 ||
+          mobileDirectionPointers.has(pointerId)) return;
+      event.preventDefault();
+      try {
+        button.setPointerCapture(pointerId);
+      } catch (error) {
+        if (error.name !== 'NotFoundError') throw error;
+        return;
+      }
+      guidedTakeover();
+      mobileDirectionPointers.set(pointerId, button);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      button.addEventListener(type, event => {
+        if (mobileDirectionPointers.get(event.pointerId) === button) {
+          releaseMobileDirection(event.pointerId);
+        }
+      });
+    }
+  }
+  window.addEventListener('orientationchange', clearMobileDirections);
+  matchMedia('(orientation: landscape)').addEventListener('change', clearMobileDirections);
+} else {
+  for(let b of document.querySelectorAll('#touch button')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);guidedTakeover();if(guidedTour.manual)keys.add(b.dataset.key);});for(let ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));}
+}
 function nearestZone(){let best=null,dist=Infinity;for(const z of zones){let d=Math.hypot(camera.x-z.x,camera.z-z.z);if(d<dist){best=z;dist=d;}}return dist<(best?.id===1?7.8:6.7)?best:null;}
 function updateNav(){let z=nearestZone();$('location').textContent=z?z.name:(camera.z>16?'活動入口':'環形參觀動線');$('mapPlayer').setAttribute('cx',90+camera.x*4.15);$('mapPlayer').setAttribute('cy',100+camera.z*4.15);}
 function visit(id){let z=zones.find(q=>q.id===id);if(!z||blocked(z.tx,z.tz))return;guidedTakeover();go(z.tx,z.tz,z.yaw);$('zoneInfo').hidden=true;updateNav();document.activeElement?.blur();}
